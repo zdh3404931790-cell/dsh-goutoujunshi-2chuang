@@ -1,0 +1,181 @@
+{
+  "name": "dsh-goutoujunshi",
+  "version": "2.1.0-rc.1",
+  "private": false,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "external": [
+        "react"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0 || =0.3.0-rc.1"
+  },
+  "description": "狗头军师：聊天分析、回复建议与个人知识库管理插件",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./skill/*": "./skill/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/config.js",
+    "lib/content.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "skill",
+    "skill-addon",
+    "docs",
+    "src",
+    "scripts",
+    "README.md",
+    "CHANGELOG.md",
+    "tests",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": ">=0.2.2-rc.5 <0.3.0-0 || =0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.2.2-rc.5 <0.3.0-0 || =0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.2-rc.5 <0.3.0-0 || =0.3.0-rc.1",
+    "react": "^18.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-client-ui-plugin-manager": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-settings": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-slots": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "license": "MIT",
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "狗头军师",
+      "en": "狗头军师"
+    },
+    "icon": "sparkle",
+    "wants": [
+      "message"
+    ],
+    "capabilities": [
+      "files"
+    ],
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "jsk-mode",
+          "label": {
+            "zh": "分析开关",
+            "en": "分析开关"
+          },
+          "icon": "sparkle"
+        }
+      ],
+      "message.actions": [
+        {
+          "id": "jsk-kb-save",
+          "label": {
+            "zh": "存入知识库",
+            "en": "存入知识库"
+          },
+          "icon": "book"
+        },
+        {
+          "id": "jsk-review",
+          "label": {
+            "zh": "军师点评",
+            "en": "军师点评"
+          },
+          "icon": "chat"
+        }
+      ],
+      "panels": [
+        {
+          "id": "jsk-panel",
+          "title": {
+            "zh": "狗头军师",
+            "en": "狗头军师"
+          },
+          "icon": "sparkle",
+          "placement": [
+            "session.tab",
+            "chat.panel",
+            "features"
+          ]
+        },
+        {
+          "id": "jsk-knowledge",
+          "title": {
+            "zh": "知识库管理",
+            "en": "知识库管理"
+          },
+          "icon": "book",
+          "placement": [
+            "session.tab",
+            "chat.panel",
+            "features"
+          ]
+        },
+        {
+          "id": "jsk-logs",
+          "title": {
+            "zh": "聊天记录",
+            "en": "聊天记录"
+          },
+          "icon": "clock",
+          "placement": [
+            "session.tab",
+            "chat.panel",
+            "features"
+          ]
+        },
+        {
+          "id": "jsk-settings",
+          "title": {
+            "zh": "军师设置",
+            "en": "军师设置"
+          },
+          "icon": "wrench",
+          "placement": [
+            "session.tab",
+            "chat.panel",
+            "features"
+          ]
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-content.mjs && node scripts/build-client.mjs",
+    "test": "node tests/smoke.mjs",
+    "prepack": "npm run build"
+  }
+}

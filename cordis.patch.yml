@@ -1,0 +1,4 @@
+# Harness profile bundle: entry id is also the settings namespace.
+- insert:
+    - id: dsh-goutoujunshi
+      name: dsh-goutoujunshi
